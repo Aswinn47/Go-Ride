@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoRide – Home</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="logo">GoRide</div>
+    <nav class="nav" id="nav-menu">
+      <a href="index.html" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <!-- USER AREA: Login button (shown when logged out) and Profile (shown when logged in) -->
+<div id="user-area" class="user-area">
+  <!-- Login button (default visible when NOT logged in) -->
+  <a href="login.html" class="login-btn" id="login-btn">Login</a>
+
+  <!-- Profile block (hidden by default, shown when logged in) -->
+  <div id="profile" class="profile hidden" aria-hidden="true">
+    <button id="profile-btn" class="profile-btn" aria-expanded="false" aria-haspopup="true">
+      <span class="avatar" id="avatar">JD</span>
+    </button>
+
+    <!-- small dropdown -->
+    <div id="profile-menu" class="profile-menu hidden" role="menu" aria-labelledby="profile-btn">
+      <div class="profile-info">
+        <div id="profile-name" class="profile-name">John Doe</div>
+        <div id="profile-email" class="profile-email">john@example.com</div>
+      </div>
+      <hr>
+      
+      <button id="logout-btn" class="profile-logout" role="menuitem">Logout</button>
+    </div>
+  </div>
+</div>
+
+    </nav>
+    <div class="hamburger" id="hamburger">
+      ☰
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Your Entire Journey,<br>One Tap Away</h1>
+      <p>Book rides, rentals, or intercity travel effortlessly — anytime, anywhere.</p>
+      <button class="cta-btn" id="book-now-btn">Book Now</button>
+    </div>
+  </section>
+
+  <!-- ===== BOOKING WIDGET ===== -->
+<!-- ===== BOOKING (simplified single form) ===== -->
+<section class="booking" id="booking">
+  <div class="container-inner">
+    <h2>Book Your Ride</h2>
+
+    <div class="booking-card">
+      <form id="search-ride-form" class="ride-form" aria-label="Book your ride form">
+        <div class="form-row single-row">
+          <input type="text" id="pickup" placeholder="Pickup Location" required>
+          <input type="text" id="destination" placeholder="Destination" required>
+        </div>
+
+        <div class="form-row single-row">
+          <input type="datetime-local" id="ride-datetime" required>
+          <button type="submit" class="search-btn">Search Ride</button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+  <!-- ===== OUR SERVICES ===== -->
+  <section id="services" class="services">
+    <h2>Our Services</h2>
+<div class="service-grid">
+  <a class="service-card" href="bike.html" aria-label="Bike service">
+    <div class="service-emoji">🛵</div><h3>Bike</h3>
+  </a>
+
+  <a class="service-card" href="auto.html" aria-label="Auto service">
+    <div class="service-emoji">🛺</div><h3>Auto</h3>
+  </a>
+
+  <a class="service-card" href="car.html" aria-label="Car service">
+    <div class="service-emoji">🚗</div><h3>Car</h3>
+  </a>
+
+  <a class="service-card" href="rental.html" aria-label="Rental service">
+    <div class="service-emoji">🏍️</div><h3>Rental</h3>
+  </a>
+</div>
+
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="about">
+    <div class="container-inner">
+      <h2>About GoRide</h2>
+      <p class="lead">
+        GoRide brings every transport option together — local rides, intercity travel and rentals — with best-in-class pricing and 24/7 support.
+      </p>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>Our Mission</h3>
+          <p>Make convenient, affordable and safe travel available to everyone — one tap at a time.</p>
+        </div>
+        <div class="about-card">
+          <h3>How We Work</h3>
+          <p>Smart matching, dynamic pricing and strict driver verification ensure efficient and reliable trips.</p>
+        </div>
+        <div class="about-card">
+          <h3>Safety First</h3>
+          <p>Background checks, in-app tracking and a 24/7 helpline keep riders and drivers safe.</p>
+        </div>
+      </div>
+
+      <div class="about-extra">
+        <div class="faqs">
+          <h3>Frequently Asked</h3>
+
+          <button class="accordion" aria-expanded="false">How do I pay for a ride?</button>
+          <div class="panel">
+            <p>Payment options include card, UPI and cash depending on city and ride type.</p>
+          </div>
+
+          <button class="accordion" aria-expanded="false">Can I schedule an intercity trip?</button>
+          <div class="panel">
+            <p>Yes — use the Intercity tab inside the booking widget to choose date and route.</p>
+          </div>
+
+          <button class="accordion" aria-expanded="false">Do you offer driver rentals?</button>
+          <div class="panel">
+            <p>Yes — certain rentals include a driver; selection is available in the Rental tab.</p>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-value">4.8★</div>
+            <div class="stat-label">Avg. Rating</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">1M+</div>
+            <div class="stat-label">Rides Delivered</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">24/7</div>
+            <div class="stat-label">Support</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="contact">
+    <div class="container-inner">
+      <h2>Contact Us</h2>
+      <p class="lead">Questions, feedback or help with a booking? Drop us a message and we'll get back within 24 hours.</p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <form id="contact-form">
+            <input type="text" id="contact-name" placeholder="Full name" required>
+            <input type="email" id="contact-email" placeholder="Email" required>
+            <input type="tel" id="contact-phone" placeholder="Phone (optional)">
+            <select id="contact-topic" required>
+              <option value="">Select topic</option>
+              <option>Booking issue</option>
+              <option>Payment</option>
+              <option>Feedback</option>
+              <option>Other</option>
+            </select>
+            <textarea id="contact-message" rows="5" placeholder="Your message" required></textarea>
+            <button type="submit" class="submit-btn">Send Message</button>
+          </form>
+        </div>
+
+        <div class="contact-info">
+          <div class="card info">
+            <h3>Support</h3>
+            <p>Email: aswinraj1021@gmail.com</p>
+            <p>Phone: +91 00000 00000</p>
+            <p>We reply within 24 hours.</p>
+          </div>
+
+          <div class="card location">
+            <h3>Office</h3>
+            <p>GoRide HQ, Gorigudda, Valencia, Mangalore, India</p>
+            <!-- Placeholder map / image: replace with embed if you want live map -->
+            
+          <!-- GOOGLE MAPS IFRAME (quick) -->
+<div class="map-wrapper">
+  <iframe
+    title="GoRide Office - Map"
+    src="https://www.google.com/maps?q=12.863189754391673, 74.86521470188504&z=15&output=embed"
+    width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+<!-- ===== ADVANTAGE ===== -->
+<section class="advantage">
+  <div class="container-inner">
+    <h2>Go-Ride Advantage</h2>
+    <div class="advantage-grid">
+      <div class="adv-card">🌐<h3>All-in-One Booking</h3><p>Book all transport modes from one platform.</p></div>
+      <div class="adv-card">💰<h3>Best Price Guarantee</h3><p>Always pay less with Go-Ride's smart pricing.</p></div>
+      <div class="adv-card">📞<h3>24/7 Support</h3><p>We’re always here to help — anytime, anywhere.</p></div>
+    </div>
+  </div>
+</section>
+
+  <!-- ===== DOWNLOAD ===== -->
+  <section class="download">
+    <h2>Download the Go-Ride App</h2>
+    <p>Book rides faster on our mobile app.</p>
+    <div class="app-buttons">
+      <button class="app-btn ios"> App Store</button>
+      <button class="app-btn android">▶ Play Store</button>
+    </div>
+  </section>
+
+
+  
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>© 2025 GoRide. This is a demo website for educational purposes only.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

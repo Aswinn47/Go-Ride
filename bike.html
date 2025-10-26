@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GoRide – Bike</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header (same markup as home) -->
+  <header class="header">
+    <div class="logo">GoRide</div>
+    <nav class="nav" id="nav-menu">
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#services" class="active">Services</a>
+      <a href="index.html#contact">Contact</a>
+      <!-- USER AREA: Login button (shown when logged out) and Profile (shown when logged in) -->
+<div id="user-area" class="user-area">
+  <!-- Login button (default visible when NOT logged in) -->
+  <a href="login.html" class="login-btn" id="login-btn">Login</a>
+
+  <!-- Profile block (hidden by default, shown when logged in) -->
+  <div id="profile" class="profile hidden" aria-hidden="true">
+    <button id="profile-btn" class="profile-btn" aria-expanded="false" aria-haspopup="true">
+      <span class="avatar" id="avatar">JD</span>
+    </button>
+
+    <!-- small dropdown -->
+    <div id="profile-menu" class="profile-menu hidden" role="menu" aria-labelledby="profile-btn">
+      <div class="profile-info">
+        <div id="profile-name" class="profile-name">John Doe</div>
+        <div id="profile-email" class="profile-email">john@example.com</div>
+      </div>
+      <hr>
+      
+      <button id="logout-btn" class="profile-logout" role="menuitem">Logout</button>
+    </div>
+  </div>
+</div>
+
+    </nav>
+    <div class="hamburger" id="hamburger">☰</div>
+  </header>
+
+  <!-- Service Hero -->
+  <section class="service-hero">
+    <div class="container-inner">
+      <div class="service-hero-row">
+        <div class="service-hero-left">
+          <div class="service-icon">🛵</div>
+          <h1>Bike Rides</h1>
+          <p class="lead">Quick, affordable and perfect for short city trips. Choose a bike for single-rider convenience and fast pickups.</p>
+
+          <div class="action-row">
+            <a class="cta-btn" href="index.html#booking?service=ride">Book Now</a>
+            <button class="secondary-btn" id="view-fleet">View Fleet</button>
+          </div>
+        </div>
+
+        <div class="service-hero-right">
+          <div class="slider" data-images='["images/bike-1.jpg","images/bike-2.jpg","images/bike-3.jpg"]'>
+            <button class="slide-prev" aria-label="Previous">‹</button>
+            <img class="slide-img" src="images/bike-1.jpg" alt="Bike">
+            <button class="slide-next" aria-label="Next">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="service-features">
+    <div class="container-inner">
+      <h2>Why choose Bike</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>Fast Pickup</h3>
+          <p>Short wait times thanks to a large bike network in the city.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Economical</h3>
+          <p>Lowest fares for short distances and solo riders.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Easy Parking</h3>
+          <p>Perfect for narrow roads and tight parking spots.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing">
+    <div class="container-inner">
+      <h2>Typical Pricing</h2>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>City Ride</h3>
+          <p class="price">₹25 base + ₹3 / km</p>
+          <p>Great for short trips under 8 km.</p>
+          <button class="search-btn" onclick="location.href='index.html#booking?service=ride'">Book Bike</button>
+        </div>
+
+        <div class="price-card">
+          <h3>Parcel Delivery</h3>
+          <p class="price">₹35 base + ₹4 / km</p>
+          <p>Small parcel transport in the city.</p>
+          <button class="search-btn" onclick="location.href='index.html#booking?service=ride'">Book Delivery</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="service-faq">
+    <div class="container-inner">
+      <h2>FAQs</h2>
+      <button class="accordion" aria-expanded="false">Are helmets provided?</button>
+      <div class="panel"><p>Yes — helmets are optional but available in select cities; follow local safety rules.</p></div>
+
+      <button class="accordion" aria-expanded="false">Can I carry a passenger?</button>
+      <div class="panel"><p>Depends on the city rules and bike type. Check during booking.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Go-Ride. All rights reserved.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    // small initializer for the slider on this page
+    (function initServiceSlider(){
+      const slider = document.querySelector('.slider');
+      if (!slider) return;
+      const images = JSON.parse(slider.getAttribute('data-images') || '[]');
+      const imgEl = slider.querySelector('.slide-img');
+      let index = 0;
+      slider.querySelector('.slide-next').addEventListener('click', () => {
+        index = (index + 1) % images.length;
+        imgEl.src = images[index];
+      });
+      slider.querySelector('.slide-prev').addEventListener('click', () => {
+        index = (index - 1 + images.length) % images.length;
+        imgEl.src = images[index];
+      });
+    })();
+  </script>
+</body>
+</html>

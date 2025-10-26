@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GoRide – Rental</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Header (same as other pages) -->
+  <header class="header">
+    <div class="logo">GoRide</div>
+    <nav class="nav" id="nav-menu">
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#contact">Contact</a>
+      <!-- USER AREA: Login button (shown when logged out) and Profile (shown when logged in) -->
+<div id="user-area" class="user-area">
+  <!-- Login button (default visible when NOT logged in) -->
+  <a href="login.html" class="login-btn" id="login-btn">Login</a>
+
+  <!-- Profile block (hidden by default, shown when logged in) -->
+  <div id="profile" class="profile hidden" aria-hidden="true">
+    <button id="profile-btn" class="profile-btn" aria-expanded="false" aria-haspopup="true">
+      <span class="avatar" id="avatar">JD</span>
+    </button>
+
+    <!-- small dropdown -->
+    <div id="profile-menu" class="profile-menu hidden" role="menu" aria-labelledby="profile-btn">
+      <div class="profile-info">
+        <div id="profile-name" class="profile-name">John Doe</div>
+        <div id="profile-email" class="profile-email">john@example.com</div>
+      </div>
+      <hr>
+      
+      <button id="logout-btn" class="profile-logout" role="menuitem">Logout</button>
+    </div>
+  </div>
+</div>
+
+    </nav>
+    <div class="hamburger" id="hamburger">☰</div>
+  </header>
+
+  <!-- Rental Hero -->
+  <section class="service-hero">
+    <div class="container-inner">
+      <div class="service-hero-row">
+        <div class="service-hero-left">
+          <div class="service-icon">🏍️</div>
+          <h1>Rentals — Flexible Hourly & Daily Options</h1>
+          <p class="lead">Choose a bike or a car for hourly or daily rentals. Add a driver if you want a hassle-free ride. Pricing updates live as you change options.</p>
+          <div class="action-row">
+            <a class="cta-btn" id="scroll-booking" href="#rental-booking">Start Renting</a>
+            <button class="secondary-btn" id="view-fleet">View Fleet</button>
+          </div>
+        </div>
+
+        <div class="service-hero-right">
+          <div class="slider" data-images='["images/rental-1.jpg","images/rental-2.jpg","images/rental-3.jpg","images/rental-4.jpg","images/rental-5.jpg"]'>
+            <button class="slide-prev" aria-label="Previous">‹</button>
+            <img class="slide-img" src="images/rental-1.jpg" alt="Rental vehicles">
+            <button class="slide-next" aria-label="Next">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rental booking & details -->
+  <section id="rental-booking" class="contact">
+    <div class="container-inner">
+      <h2>Rental Booking</h2>
+      <p class="lead">Select vehicle, dates and extras below. Estimated price updates automatically.</p>
+
+      <div class="contact-grid">
+        <!-- Left: Booking form / price -->
+        <div class="contact-card">
+          <form id="rental-form" aria-label="Rental booking form">
+            <label for="rental-vehicle">Vehicle type</label>
+            <select id="rental-vehicle" required>
+              <option value="">Select vehicle</option>
+              <option value="bike">Bike — ₹40 / hour • ₹400 / day</option>
+              <option value="car">Car — ₹200 / hour • ₹1800 / day</option>
+            </select>
+
+            <div class="row-flex">
+              <div style="flex:1">
+                <label for="rental-start">Start (date & time)</label>
+                <input id="rental-start" type="datetime-local" required>
+              </div>
+              <div style="flex:1">
+                <label for="rental-end">End (date & time)</label>
+                <input id="rental-end" type="datetime-local" required>
+              </div>
+            </div>
+
+            <div class="extras">
+              <label>Extras</label>
+              <div>
+                <input type="checkbox" id="extra-driver" /> <label for="extra-driver">Add driver (₹50 / hour)</label>
+              </div>
+              <div>
+                <input type="checkbox" id="extra-fuel" /> <label for="extra-fuel">Refuel option (no need to return full tank)</label>
+              </div>
+            </div>
+
+            <div class="price-box" aria-live="polite" id="price-box">
+              <h3>Estimate</h3>
+              <div class="price-line"><span>Duration</span><span id="estimate-duration">—</span></div>
+              <div class="price-line"><span>Base fare</span><span id="estimate-base">—</span></div>
+              <div class="price-line"><span>Driver</span><span id="estimate-driver">—</span></div>
+              <div class="price-line total"><span>Total</span><span id="estimate-total">—</span></div>
+            </div>
+
+            <div style="margin-top:0.8rem">
+              <label for="renter-name">Your name</label>
+              <input id="renter-name" type="text" placeholder="Full name" required>
+
+              <label for="renter-phone">Phone</label>
+              <input id="renter-phone" type="tel" placeholder="+91xxxxxxxxxx" required>
+
+              <label for="renter-email">Email (optional)</label>
+              <input id="renter-email" type="email" placeholder="you@example.com">
+            </div>
+
+            <button type="submit" class="submit-btn" style="margin-top:0.8rem">Confirm Rental</button>
+          </form>
+        </div>
+
+        <!-- Right: Fleet info & tips -->
+        <div class="contact-info">
+          <div class="card info">
+            <h3>Fleet & Options</h3>
+            <p><strong>Bike:</strong> Scooters and commuter bikes. Helmets included where available.</p>
+            <p><strong>Car:</strong> Economy and Sedan options. Choose larger vehicle for more luggage.</p>
+          </div>
+
+          <div class="card info">
+            <h3>Rental policies</h3>
+            <ul>
+              <li>Minimum rental: 1 hour.</li>
+              <li>Cancellation: Free within 30 minutes of booking.</li>
+              <li>Driver ID & vehicle condition are checked before handover.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Go-Ride. All rights reserved.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    /* Page-specific lightweight helper for rental page (keeps main script small) */
+    (function rentalPageInit(){
+      // Wait until global slider init in script.js runs (it runs immediately); safe to reuse
+      const elVehicle = document.getElementById('rental-vehicle');
+      const elStart = document.getElementById('rental-start');
+      const elEnd = document.getElementById('rental-end');
+      const elDriver = document.getElementById('extra-driver');
+      const elFuel = document.getElementById('extra-fuel');
+
+      const estimateDuration = document.getElementById('estimate-duration');
+      const estimateBase = document.getElementById('estimate-base');
+      const estimateDriver = document.getElementById('estimate-driver');
+      const estimateTotal = document.getElementById('estimate-total');
+
+      // Pricing (INR) — keep in sync with text above
+      const RATES = {
+        bike: { perHour: 40, perDay: 400 },
+        car:  { perHour: 200, perDay: 1800 },
+        driverPerHour: 50
+      };
+
+      // helper: compute duration in hours (ceiling), and days
+      function computeDuration(start, end) {
+        // returns object {hours, days}
+        const ms = end - start; // milliseconds
+        if (ms <= 0) return { hours: 0, days: 0 };
+        // hours = ceil(ms / (1000 * 60 * 60))
+        const hoursFloat = ms / (1000 * 60 * 60);
+        const hours = Math.ceil(hoursFloat);
+        const days = Math.ceil(hours / 24);
+        return { hours, days };
+      }
+
+      function formatINR(n) { return '₹' + n.toLocaleString('en-IN'); }
+
+      function updateEstimate() {
+        const vehicle = elVehicle.value;
+        const startVal = elStart.value;
+        const endVal = elEnd.value;
+
+        if (!vehicle || !startVal || !endVal) {
+          estimateDuration.textContent = '—';
+          estimateBase.textContent = '—';
+          estimateDriver.textContent = '—';
+          estimateTotal.textContent = '—';
+          return;
+        }
+
+        const start = new Date(startVal);
+        const end = new Date(endVal);
+        if (!(start instanceof Date) || isNaN(start) || !(end instanceof Date) || isNaN(end)) {
+          estimateDuration.textContent = 'Invalid date';
+          estimateBase.textContent = '—';
+          estimateDriver.textContent = '—';
+          estimateTotal.textContent = '—';
+          return;
+        }
+
+        const dur = computeDuration(start, end);
+        if (dur.hours <= 0) {
+          estimateDuration.textContent = 'End time must be after start time';
+          estimateBase.textContent = '—';
+          estimateDriver.textContent = '—';
+          estimateTotal.textContent = '—';
+          return;
+        }
+
+        // Choose pricing strategy: for longer rentals prefer daily rates if days >=1
+        let base = 0;
+        // If rental >= 24 hours, use perDay * days else perHour * hours
+        if (dur.hours >= 24) {
+          // days = ceil(hours/24)
+          base = RATES[vehicle].perDay * dur.days;
+        } else {
+          base = RATES[vehicle].perHour * dur.hours;
+        }
+
+        let driverCost = 0;
+        if (elDriver.checked) {
+          driverCost = RATES.driverPerHour * dur.hours;
+        }
+
+        // Fuel option: small flat fee if selected (example ₹150)
+        const fuelFee = elFuel.checked ? 150 : 0;
+
+        const total = base + driverCost + fuelFee;
+
+        estimateDuration.textContent = dur.hours + ' hour(s) (' + dur.days + ' day(s))';
+        estimateBase.textContent = formatINR(base);
+        estimateDriver.textContent = driverCost ? formatINR(driverCost) : '—';
+        estimateTotal.textContent = formatINR(total);
+
+        // store latest estimate so submit can pick it up
+        elVehicle.dataset.latestEstimate = JSON.stringify({dur, base, driverCost, fuelFee, total});
+      }
+
+      // wire inputs to updateEstimate
+      [elVehicle, elStart, elEnd, elDriver, elFuel].forEach(el => {
+        el.addEventListener('change', updateEstimate);
+        el.addEventListener('input', updateEstimate);
+      });
+
+      // quick pre-fill: start = now + 30 minutes, end = start + 2 hours
+      (function prefill() {
+        const now = new Date();
+        now.setMinutes(now.getMinutes() + 30); // start in 30 mins
+        const end = new Date(now.getTime() + 2 * 60 * 60 * 1000);
+        function toLocalDatetimeInput(d) {
+          const pad = n => String(n).padStart(2,'0');
+          const year = d.getFullYear();
+          const month = pad(d.getMonth()+1);
+          const day = pad(d.getDate());
+          const hours = pad(d.getHours());
+          const mins = pad(d.getMinutes());
+          return `${year}-${month}-${day}T${hours}:${mins}`;
+        }
+        if (!elStart.value) elStart.value = toLocalDatetimeInput(now);
+        if (!elEnd.value) elEnd.value = toLocalDatetimeInput(end);
+        updateEstimate();
+      })();
+
+      // handle form submit: save to localStorage and show confirmation
+      document.getElementById('rental-form').addEventListener('submit', function(e){
+        e.preventDefault();
+
+        const name = document.getElementById('renter-name').value.trim();
+        const phone = document.getElementById('renter-phone').value.trim();
+        const email = document.getElementById('renter-email').value.trim();
+
+        // basic validation
+        if (!elVehicle.value) { alert('Select a vehicle type.'); return; }
+        if (!elStart.value || !elEnd.value) { alert('Select start and end datetimes.'); return; }
+        const start = new Date(elStart.value);
+        const end = new Date(elEnd.value);
+        if (end <= start) { alert('End time must be after start time.'); return; }
+        if (!name || !phone) { alert('Please enter your name and phone.'); return; }
+
+        // recalc estimate (ensure we have latest)
+        updateEstimate();
+        const stored = elVehicle.dataset.latestEstimate ? JSON.parse(elVehicle.dataset.latestEstimate) : null;
+        if (!stored) { alert('Unable to calculate estimate. Check your inputs.'); return; }
+
+        // create booking object
+        const booking = {
+          id: 'rental_' + Date.now(),
+          vehicle: elVehicle.value,
+          start: start.toISOString(),
+          end: end.toISOString(),
+          durationHours: stored.dur.hours,
+          durationDays: stored.dur.days,
+          baseFare: stored.base,
+          driverCost: stored.driverCost,
+          fuelFee: stored.fuelFee,
+          total: stored.total,
+          driverRequested: elDriver.checked,
+          fuelOption: elFuel.checked,
+          name, phone, email,
+          createdAt: new Date().toISOString()
+        };
+
+        // save to localStorage array 'rentalBookings'
+        const bookings = JSON.parse(localStorage.getItem('rentalBookings') || '[]');
+        bookings.push(booking);
+        localStorage.setItem('rentalBookings', JSON.stringify(bookings));
+
+        alert('Rental confirmed! Booking ID: ' + booking.id + '. We will contact you shortly.');
+        // Optional: redirect to home or bookings page — for now, reset form
+        this.reset();
+        // clear stored estimate and update UI
+        elVehicle.dataset.latestEstimate = '';
+        updateEstimate();
+      });
+
+      // Smooth scroll to booking if "Start Renting" clicked
+      document.getElementById('scroll-booking')?.addEventListener('click', function(e){
+        // default anchor will jump; prevent and smooth scroll
+        e.preventDefault();
+        const target = document.getElementById('rental-booking');
+        if (!target) return;
+        const header = document.querySelector('.header');
+        const headerHeight = header ? header.offsetHeight : 80;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - (headerHeight + 8);
+        window.scrollTo({ top, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>

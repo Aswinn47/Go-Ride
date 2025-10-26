@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Select Your Ride | GoRide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">GoRide</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#services" class="active">Services</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="select-ride">
+      <div class="container-inner">
+        <h2>Select Your Vehicle</h2>
+        <p class="lead" id="ride-summary">Loading...</p>
+
+        <div class="ride-filter">
+          <button class="filter-btn" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="Auto">Auto</button>
+          <button class="filter-btn" data-filter="Bike">Bike</button>
+          <button class="filter-btn" data-filter="Car">Car</button>
+        </div>
+
+        <div class="ride-grid" id="ride-options">
+          <!-- Auto (2 items) -->
+          <div class="ride-card" data-type="Auto" data-id="auto-1">
+            <img src="images/auto1.jpg" alt="Auto 1">
+            <h3>Auto — Standard</h3>
+            <p>Affordable quick rides for short trips.</p>
+          </div>
+
+          <div class="ride-card" data-type="Auto" data-id="auto-2">
+            <img src="images/auto2.jpg" alt="Auto 2">
+            <h3>Auto — Premium</h3>
+            <p>More space and comfort.</p>
+          </div>
+
+          <!-- Bikes (3 items) -->
+          <div class="ride-card" data-type="Bike" data-id="bike-1">
+            <img src="images/bike1.jpg" alt="Bike 1">
+            <h3>Bike — Standard</h3>
+            <p>Fast, economical and great for solo rides.</p>
+          </div>
+
+          <div class="ride-card" data-type="Bike" data-id="bike-2">
+            <img src="images/bike2.jpg" alt="Bike 2">
+            <h3>Bike — Sport</h3>
+            <p>Higher speed & style.</p>
+          </div>
+
+          <div class="ride-card" data-type="Bike" data-id="bike-3">
+            <img src="images/bike3.jpg" alt="Bike 3">
+            <h3>Bike — Electric</h3>
+            <p>Eco-friendly and quiet.</p>
+          </div>
+
+          <!-- Cars (3 items) -->
+          <div class="ride-card" data-type="Car" data-id="car-1">
+            <img src="images/car1.jpg" alt="Car 1">
+            <h3>Car — Compact</h3>
+            <p>City-friendly and economical.</p>
+          </div>
+
+          <div class="ride-card" data-type="Car" data-id="car-2">
+            <img src="images/car2.jpg" alt="Car 2">
+            <h3>Car — Sedan</h3>
+            <p>Comfortable for families or small groups.</p>
+          </div>
+
+          <div class="ride-card" data-type="Car" data-id="car-3">
+            <img src="images/car3.jpg" alt="Car 3">
+            <h3>Car — Luxury</h3>
+            <p>Premium service for special occasions.</p>
+          </div>
+        </div>
+
+        <div class="booking-action" style="text-align:center; margin-top:1.5rem;">
+          <button id="book-now" class="submit-btn" disabled>Book This Ride</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Go-Ride. All rights reserved.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    // Page logic for ride-selection
+    (function(){
+      const rideData = JSON.parse(localStorage.getItem('rideSearch') || '{}');
+      const summary = document.getElementById('ride-summary');
+      if (!rideData || !rideData.pickup) {
+        summary.textContent = 'No search data found. Please use the booking form.';
+      } else {
+        summary.textContent = `Pickup: ${rideData.pickup} → Destination: ${rideData.destination} | Time: ${new Date(rideData.datetime).toLocaleString()}`;
+      }
+
+      const cards = Array.from(document.querySelectorAll('.ride-card'));
+      const bookBtn = document.getElementById('book-now');
+      let selected = null;
+
+      // filtering
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          cards.forEach(c => {
+            if (filter === 'all' || c.dataset.type === filter) {
+              c.style.display = '';
+            } else {
+              c.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // selection
+      cards.forEach(card => {
+        card.addEventListener('click', () => {
+          cards.forEach(c => c.classList.remove('selected'));
+          card.classList.add('selected');
+          selected = {
+            id: card.dataset.id,
+            type: card.dataset.type,
+            name: card.querySelector('h3').textContent
+          };
+          bookBtn.disabled = false;
+        });
+      });
+
+      // booking
+      bookBtn.addEventListener('click', () => {
+        if (!selected) return;
+
+        // create booking from rideSearch + selected vehicle
+        const booking = {
+          id: 'ride_' + Date.now(),
+          pickup: rideData.pickup || '',
+          destination: rideData.destination || '',
+          datetime: rideData.datetime || '',
+          vehicleId: selected.id,
+          vehicleName: selected.name,
+          vehicleType: selected.type,
+          createdAt: new Date().toISOString()
+        };
+
+        const existing = JSON.parse(localStorage.getItem('confirmedRides') || '[]');
+        existing.push(booking);
+        localStorage.setItem('confirmedRides', JSON.stringify(existing));
+
+        alert('🎉 Ride booked! ' + selected.name);
+        // Optionally clear rideSearch so user is not confused on next visit
+        localStorage.removeItem('rideSearch');
+        window.location.href = 'index.html';
+      });
+    })();
+  </script>
+</body>
+</html>

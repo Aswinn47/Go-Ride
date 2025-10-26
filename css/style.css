@@ -1,0 +1,987 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(to right, #a1c4fd, #c2e9fb);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+
+.container {
+  background: white;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 380px;
+  border-radius: 16px;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  
+  /* 👇 Add these lines to center it 👇 */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+
+
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  margin-bottom: 1.5rem;
+  color: #333;
+  font-weight: 600;
+}
+
+form input {
+  width: 100%;
+  padding: 0.8rem;
+  margin: 0.5rem 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+form input:focus {
+  border-color: #00b4db;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0,180,219,0.5);
+}
+
+form button {
+  width: 100%;
+  padding: 0.8rem;
+  margin-top: 1rem;
+  border: none;
+  background: #00b4db;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+form button:hover {
+  background: #0083b0;
+}
+
+.links {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.links button {
+  background: none;
+  border: none;
+  color: #00b4db;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.links button:hover {
+  text-decoration: underline;
+  color: #007399;
+}
+
+/* ===== HOME PAGE STYLES ===== */
+.header {
+  width: 100%;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 3rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+}
+
+/* ===== Header: user area (avatar + dropdown) ===== */
+.user-area {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Hide / show helper */
+.hidden { display: none !important; }
+
+/* Avatar button */
+.profile-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg,#00b4db,#0083b0);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  font-size: 0.95rem;
+}
+
+/* Profile dropdown menu */
+.profile-menu {
+  position: absolute;
+  right: 0;
+  margin-top: 8px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+  min-width: 200px;
+  z-index: 2000;
+  padding: 0.6rem;
+  transform-origin: top right;
+}
+
+.profile-info {
+  padding: 0.4rem 0.4rem;
+  text-align: left;
+}
+
+.profile-name { font-weight: 700; color: #111; }
+.profile-email { font-size: 0.85rem; color: #666; margin-top: 2px; }
+
+
+
+.profile-logout {
+  color: #d9534f;
+  font-weight: 600;
+}
+
+/* Position and small responsive fix — menu anchored below avatar */
+#profile { position: relative; }
+
+/* On tiny screens, reduce avatar size */
+@media (max-width: 480px) {
+  .avatar { width: 34px; height: 34px; font-size: 0.85rem; }
+  .profile-menu { min-width: 160px; right: -6px; }
+}
+
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0083b0;
+}
+
+.nav a {
+  margin: 0 1rem;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav a:hover, .nav .active {
+  color: #00b4db;
+}
+
+.login-btn {
+  background: #00b4db;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+}
+
+.hero {
+  height: 100vh;
+  background: linear-gradient(to right, #a1c4fd, #c2e9fb);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 5rem 1rem;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  color: #fff;
+}
+
+.hero p {
+  color: #fff;
+  margin: 1rem 0;
+}
+
+.cta-btn {
+  background: #fff;
+  color: #0083b0;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cta-btn:hover {
+  background: #e6f2ff;
+}
+
+/* Booking Section */
+.booking {
+  text-align: center;
+  padding: 5rem 1rem;
+  background: #fff;
+}
+
+.booking {
+  padding: 4rem 1rem;
+  background: #fff;
+  text-align: center;
+}
+
+.booking .container-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.booking-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  margin-top: 1rem;
+}
+
+.ride-form .single-row {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  margin-bottom: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.ride-form input[type="text"],
+.ride-form input[type="datetime-local"] {
+  flex: 1 1 240px;
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.ride-form .search-btn {
+  flex: 0 0 160px;
+  padding: 0.8rem 1rem;
+}
+
+/* ensure good mobile stacking */
+@media (max-width: 600px) {
+  .ride-form .single-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ride-form .search-btn { width: 100%; }
+}
+
+.tabs {
+  margin: 1rem 0;
+}
+
+.tab {
+  background: #eee;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  margin: 0 0.3rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: #00b4db;
+  color: white;
+}
+
+.tab-content {
+  display: none;
+  margin-top: 1rem;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.tab-content input, .tab-content select {
+  padding: 0.8rem;
+  margin: 0.4rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.search-btn {
+  background: #00b4db;
+  color: #fff;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.search-btn:hover {
+  background: #0083b0;
+}
+
+/* Services */
+.services {
+  background: #f8f9fa;
+  padding: 5rem 1rem;
+  text-align: center;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.service-card {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem 1rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+  font-size: 2rem;
+}
+
+.service-card h3 {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+}
+
+/* Advantage Section */
+.advantage {
+  text-align: center;
+  padding: 5rem 1rem;
+}
+
+.advantage-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.adv-card {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  width: 250px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Download Section */
+.download {
+  text-align: center;
+  background: linear-gradient(to right, #00b4db, #0083b0);
+  color: #fff;
+  padding: 4rem 1rem;
+}
+
+.app-buttons {
+  margin-top: 1.5rem;
+}
+
+.app-btn {
+  background: #fff;
+  color: #0083b0;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  margin: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===== ABOUT & CONTACT ===== */
+.about, .contact {
+  padding: 4.5rem 2rem;
+  background: #fff;
+  text-align: left;
+}
+
+/* set a scroll offset so anchors land below the fixed header */
+.about, .contact, .services, .booking {
+  scroll-margin-top: 90px; /* tweak to match header height (70-90px) */
+}
+
+.container-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Headings */
+.about h2, .contact h2 {
+  text-align: center;
+  margin-bottom: 0.75rem;
+  color: #333;
+}
+
+.lead {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #555;
+}
+
+/* ABOUT GRID */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.about-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.about-extra {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  align-items: flex-start;
+}
+
+/* FAQ Accordion */
+.faqs {
+  flex: 1.2;
+}
+
+.accordion {
+  width: 100%;
+  text-align: left;
+  background: #f3f7fb;
+  border: none;
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.accordion[aria-expanded="true"] {
+  background: #00b4db;
+  color: white;
+}
+
+.panel {
+  display: none;
+  padding: 0.75rem 1rem;
+  background: white;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+/* STATS */
+.stats {
+  display: flex;
+  gap: 1rem;
+  align-items: stretch;
+  justify-content: center;
+  flex: 0.6;
+}
+
+.stat {
+  background: white;
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #0083b0;
+}
+
+.stat-label {
+  color: #666;
+  margin-top: 0.25rem;
+}
+
+/* CONTACT GRID */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.contact-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.contact-card form input,
+.contact-card form textarea,
+.contact-card form select {
+  width: 100%;
+  padding: 0.8rem;
+  margin: 0.45rem 0;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.contact-card textarea { resize: vertical; }
+
+.submit-btn {
+  background: #00b4db;
+  color: #fff;
+  border: none;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.contact-info .card {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  margin-bottom: 1rem;
+}
+
+.map-placeholder {
+  height: 140px;
+  border-radius: 8px;
+  background: linear-gradient(90deg,#eaf6ff,#f6fbff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0083b0;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .about-extra { flex-direction: column; }
+  .stats { justify-content: space-between; }
+  .contact-grid { grid-template-columns: 1fr 320px; }
+}
+
+@media (max-width: 768px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about, .contact { padding: 3rem 1rem; }
+}
+
+
+/* Footer */
+footer {
+  background: #f1f1f1;
+  text-align: center;
+  padding: 1rem;
+  color: #555;
+}
+
+/* ===== HEADER ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 1rem 3rem;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #0083b0;
+}
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+.nav a:hover, .nav .active {
+  color: #00b4db;
+}
+
+.login-btn {
+  background: #00b4db;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+}
+
+.hamburger {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* ===== HERO ===== */
+.hero {
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to right, #a1c4fd, #c2e9fb);
+  text-align: center;
+  margin-top: 70px;
+}
+
+.hero-content {
+  max-width: 600px;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  color: white;
+  line-height: 1.2;
+}
+
+.hero p {
+  color: #fff;
+  margin: 1rem 0 2rem;
+}
+
+/* ===== BOOKING ===== */
+.booking {
+  padding: 4rem 1rem;
+  background: #fff;
+  text-align: center;
+}
+
+.form-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.form-row input, .form-row select {
+  flex: 1 1 180px;
+  padding: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.search-btn {
+  padding: 0.8rem 1.5rem;
+}
+
+/* ===== SERVICES GRID ===== */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+/* ===== ADVANTAGE (centered responsive grid) ===== */
+.advantage {
+  text-align: center;
+  padding: 5rem 1rem;
+  background: #fff;
+}
+
+.container-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Centered responsive grid for advantage cards */
+.advantage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 4.5rem;
+  align-items: stretch;
+  justify-items: center;      /* centers item content horizontally in each column */
+  max-width: 900px;           /* constrain how wide the group can get */
+  margin: 0 auto;             /* center the grid in the page */
+  padding-top: 1.5rem;
+}
+
+.adv-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.6rem;
+  width: 100%;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  text-align: center;
+  min-height: 140px;
+}
+
+.adv-card h3 {
+  margin-top: 0.25rem;
+  font-size: 1.05rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .hero h1 { font-size: 2.3rem; }
+}
+
+@media (max-width: 768px) {
+  .nav {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: white;
+    width: 200px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  }
+
+  .nav.show {
+    display: flex;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+
+  .advantage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== SERVICE DETAIL PAGES ===== */
+.service-hero {
+  padding: 6rem 1rem 3rem;
+  background: #fff;
+  margin-top: 70px; /* keep below fixed header */
+}
+
+.service-hero-row {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.service-hero-left { flex: 1; }
+.service-hero-right { width: 420px; max-width: 45%; }
+
+.service-icon {
+  font-size: 3rem;
+  background: #eaf6ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+  margin-bottom: 0.6rem;
+}
+
+.service-hero h1 { margin: 0.25rem 0 0.75rem; font-size: 2rem; color: #0083b0; }
+
+.action-row { display: flex; gap: 0.8rem; margin-top: 1rem; }
+.secondary-btn {
+  background: transparent;
+  border: 1px solid #00b4db;
+  color: #00b4db;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Slider */
+.slider {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.09);
+  background: #fff;
+}
+
+.slider img { width: 100%; height: auto; display: block; object-fit: cover; }
+
+.slide-prev, .slide-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: rgba(0,0,0,0.06);
+  padding: 0.5rem 0.7rem;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.slide-prev { left: 8px; }
+.slide-next { right: 8px; }
+
+/* Features */
+.service-features { padding: 2.5rem 1rem; background: #f8f9fa; }
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.feature-card { background: white; padding: 1rem; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); text-align: center; }
+
+/* Pricing */
+.pricing { padding: 2.5rem 1rem; background: #fff; }
+.pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.price-card { background: white; padding: 1rem; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); text-align: center; }
+.price { font-weight: 700; color: #0083b0; margin: 0.6rem 0; }
+
+/* FAQ: reuse accordion & panel styles already in your CSS (keeps consistency) */
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .service-hero-row { flex-direction: column-reverse; }
+  .service-hero-right { width: 100%; max-width: 100%; }
+  .service-hero { padding-top: 100px; }
+}
+
+@media (max-width: 768px) {
+  .service-hero h1 { font-size: 1.6rem; }
+  .service-hero { padding: 4.5rem 1rem; }
+}
+
+/* ===== RENTAL PAGE SPECIFIC ===== */
+.contact-grid { /* already used on contact; safe to reuse for layout */
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.row-flex {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.row-flex > div { min-width: 0; }
+
+.extras { margin-top: 0.6rem; margin-bottom: 0.6rem; color: #333; }
+
+.price-box {
+  background: #f8fbff;
+  border-radius: 10px;
+  padding: 0.9rem;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.04);
+  margin-top: 0.6rem;
+}
+
+.price-box h3 { margin: 0 0 0.4rem 0; color: #0083b0; }
+.price-line { display: flex; justify-content: space-between; padding: 0.25rem 0; color: #333; }
+.price-line.total { font-weight: 700; margin-top: 0.4rem; color: #006a8a; }
+
+@media (max-width: 1024px) {
+  .contact-grid { grid-template-columns: 1fr 320px; }
+  .service-hero-row { flex-direction: column-reverse; }
+  .service-hero { padding-top: 100px; }
+}
+
+@media (max-width: 768px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .row-flex { flex-direction: column; }
+  .service-hero { padding: 4.5rem 1rem; }
+}
+
+
+/* ===== RIDE SELECTION PAGE ===== */
+.select-ride {
+  padding: 6rem 1rem 3rem;
+  text-align: center;
+}
+
+.ride-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.ride-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+  padding: 1rem;
+  transition: transform 0.3s, border 0.3s;
+  cursor: pointer;
+}
+
+.ride-card img {
+  width: 100%;
+  border-radius: 10px;
+  height: 150px;
+  object-fit: cover;
+  margin-bottom: 0.5rem;
+}
+
+.ride-card:hover {
+  transform: translateY(-5px);
+  border: 2px solid #00aaff;
+}
+
+.ride-card.selected {
+  border: 3px solid #00aaff;
+  background: #f0faff;
+}
+
+.booking-action {
+  margin-top: 2rem;
+}
+
+.map-wrapper { width: 100%; max-width: 400px; margin: 1rem auto; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+.map-wrapper iframe { width: 100%; height: 320px; display: block; border: 0; }
+@media (max-width: 480px) { .map-wrapper iframe { height: 300px; } }
